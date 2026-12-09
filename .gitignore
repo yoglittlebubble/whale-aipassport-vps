@@ -1,0 +1,21 @@
+# 证书与私钥
+certs/
+*.key
+*.pem
+server.crt
+
+# 凭据
+credentials
+server-credentials*
+passwd
+*.passwd
+
+# 模型与二进制（约 480MB）
+asr/models/
+asr/sherpa/
+asr/src/
+
+# 运行产物
+__pycache__/
+*.pyc
+*.log

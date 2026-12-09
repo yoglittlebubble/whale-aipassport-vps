@@ -1,0 +1,11 @@
+user whale-p0-01
+topic write whale/whale-p0-01/up
+topic read whale/whale-p0-01/down
+topic write whale/whale-p0-01/presence
+topic read whale/whale-p0-01/presence
+
+user aipassport-p0
+topic read whale/+/up
+topic write whale/+/down
+topic read whale/+/presence
+topic read whale/#

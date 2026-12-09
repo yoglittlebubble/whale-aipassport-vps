@@ -1,0 +1,2 @@
+# 仅调试脚本需要；服务端 asr_server.py 只用标准库
+paho-mqtt>=1.6

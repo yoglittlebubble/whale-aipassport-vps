@@ -1,0 +1,28 @@
+[Unit]
+Description=AI Passport local SenseVoice ASR (localhost only)
+After=network.target
+# Do not start until the binary and model are in place.
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/aipassport/asr
+Environment=ASR_HOST=127.0.0.1
+Environment=ASR_PORT=18790
+Environment=ASR_SHERPA_BIN=/opt/aipassport/asr/sherpa/bin/sherpa-onnx-offline
+Environment=ASR_MODEL_DIR=/opt/aipassport/asr/models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17
+Environment=ASR_NUM_THREADS=2
+Environment=PYTHONUNBUFFERED=1
+# Libraries live next to the official binary package.
+Environment=LD_LIBRARY_PATH=/opt/aipassport/asr/sherpa/lib
+ExecStart=/usr/bin/python3 /opt/aipassport/asr/asr_server.py
+Restart=on-failure
+RestartSec=3
+# No extra ports; this process must not listen on a public address.
+# Memory is tight on this VPS; cap so it cannot evict qqbot.
+MemoryMax=1G
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
